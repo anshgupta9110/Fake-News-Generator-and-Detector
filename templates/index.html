@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Fake News Detector</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="navbar">
+        Fake News Generator and Detector using Gen AI & NLP
+    
+        <div class="nav-links">
+
+    <a href="/">Detector</a>
+
+    <a href="/generator">Generator</a></div>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>Fake News Detector</h1>
+
+            <form action="/predict" method="POST">
+
+                <textarea
+                    name="news"
+                    placeholder="Paste News Article Here..."
+                    required></textarea>
+
+                <button type="submit">
+                    Detect News
+                </button>
+
+            </form>
+
+            {% if prediction %}
+
+            <div class="result">
+
+                {% if prediction == "FAKE NEWS" %}
+
+                <h2 class="fake">
+                    {{ prediction }}
+                </h2>
+
+                {% else %}
+
+                <h2 class="real">
+                    {{ prediction }}
+                </h2>
+
+                {% endif %}
+
+                <h3>
+                    Confidence : {{ confidence }}%
+                </h3>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Internship Project | B.Tech CSE | Fake News Detection using NLP
+    </div>
+
+</body>
+
+</html>

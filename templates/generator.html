@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake News Generator</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    Fake News Generator using Gemini AI
+</div>
+<div class="nav-links">
+    <a href="/">Detector</a>
+    <a href="/generator">Generator</a>
+</div>
+<div class="container">
+
+    <div class="card">
+
+        <h1>Generate Fake News Article</h1>
+
+        <form action="/generate" method="POST">
+
+            <textarea
+                name="topic"
+                placeholder="Example: India launches flying cars"
+                required></textarea>
+
+            <button type="submit">
+                Generate News
+            </button>
+
+        </form>
+
+        {% if generated_news %}
+
+        <div class="result">
+
+            <h2>Generated Article</h2>
+
+            <p>{{ generated_news }}</p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
